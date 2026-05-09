@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>🀄 Chino · Vocabulario HSK</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1008;
+    --paper: #fdf6ec;
+    --red: #c0392b;
+    --gold: #b8860b;
+    --pine: #2d5a3d;
+    --sky: #2471a3;
+    --mist: #f0e9df;
+    --shadow: rgba(26,16,8,0.12);
+    --hsk3: #27ae60;
+    --hsk4: #2980b9;
+    --hsk5: #8e44ad;
+    --hsk6: #c0392b;
+    --hsk7: #d35400;
+    --hsk8: #7f8c8d;
+    --hsk9: #1a1008;
+    --slang: #c0392b;
+    --meme: #8e44ad;
+    --frase: #2471a3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(184,134,11,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(192,57,43,0.05) 0%, transparent 50%);
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 20px 24px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px var(--shadow);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: #e8c56e; }
+  .stats-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    color: rgba(253,246,236,0.7);
+  }
+
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn-mode {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--paper);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-mode:hover, .btn-mode.active {
+    background: #e8c56e;
+    color: var(--ink);
+    border-color: #e8c56e;
+    font-weight: 500;
+  }
+
+  /* FILTERS */
+  .filters {
+    padding: 14px 20px;
+    background: var(--mist);
+    border-bottom: 1px solid rgba(26,16,8,0.08);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-label { font-size: 0.75rem; color: rgba(26,16,8,0.5); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  .chip {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    border: 1.5px solid;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-weight: 400;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .chip.active { color: white !important; }
+  .chip-all { border-color: var(--ink); color: var(--ink); }
+  .chip-all.active { background: var(--ink); }
+  .chip-3 { border-color: var(--hsk3); color: var(--hsk3); }
+  .chip-3.active { background: var(--hsk3); }
+  .chip-4 { border-color: var(--hsk4); color: var(--hsk4); }
+  .chip-4.active { background: var(--hsk4); }
+  .chip-5 { border-color: var(--hsk5); color: var(--hsk5); }
+  .chip-5.active { background: var(--hsk5); }
+  .chip-6 { border-color: var(--hsk6); color: var(--hsk6); }
+  .chip-6.active { background: var(--hsk6); }
+  .chip-7 { border-color: var(--hsk7); color: var(--hsk7); }
+  .chip-7.active { background: var(--hsk7); }
+  .chip-8 { border-color: var(--hsk8); color: var(--hsk8); }
+  .chip-8.active { background: var(--hsk8); }
+  .chip-9 { border-color: var(--hsk9); color: var(--hsk9); }
+  .chip-9.active { background: var(--hsk9); }
+  .chip-slang { border-color: var(--slang); color: var(--slang); }
+  .chip-slang.active { background: var(--slang); }
+  .chip-meme { border-color: var(--meme); color: var(--meme); }
+  .chip-meme.active { background: var(--meme); }
+  .chip-frase { border-color: var(--frase); color: var(--frase); }
+  .chip-frase.active { background: var(--frase); }
+
+  /* SEARCH */
+  .search-bar {
+    padding: 12px 20px 8px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 16px;
+    border: 1.5px solid rgba(26,16,8,0.15);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    background: white;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--gold); }
+  .search-input::placeholder { color: rgba(26,16,8,0.3); }
+
+  /* FLASHCARD MODE */
+  #flashcard-view {
+    display: none;
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .fc-counter {
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(26,16,8,0.4);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .flashcard {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 30px var(--shadow), 0 1px 3px rgba(0,0,0,0.05);
+    padding: 36px 28px 28px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.15s;
+    border: 1.5px solid rgba(26,16,8,0.06);
+  }
+  .flashcard:active { transform: scale(0.985); }
+  .fc-hsk-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.04em;
+  }
+  .fc-category {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 0.7rem;
+    color: rgba(26,16,8,0.35);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .fc-chinese {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+  .fc-pinyin {
+    font-size: 1rem;
+    color: var(--sky);
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 16px;
+    letter-spacing: 0.08em;
+  }
+  .fc-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin: 0 auto 14px;
+  }
+  .fc-spanish {
+    font-size: 1.1rem;
+    color: var(--pine);
+    text-align: center;
+    font-weight: 500;
+    display: none;
+  }
+  .fc-example-zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.7;
+    display: none;
+  }
+  .fc-example-py {
+    font-size: 0.78rem;
+    color: rgba(36,113,163,0.7);
+    text-align: center;
+    margin-top: 4px;
+    display: none;
+  }
+  .fc-example-es {
+    font-size: 0.82rem;
+    color: rgba(45,90,61,0.8);
+    text-align: center;
+    margin-top: 4px;
+    display: none;
+    font-style: italic;
+  }
+  .fc-hint {
+    font-size: 0.73rem;
+    color: rgba(26,16,8,0.3);
+    margin-top: 18px;
+    text-align: center;
+  }
+  .fc-revealed .fc-spanish,
+  .fc-revealed .fc-example-zh,
+  .fc-revealed .fc-example-py,
+  .fc-revealed .fc-example-es { display: block; }
+  .fc-revealed .fc-hint { display: none; }
+
+  .fc-btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .fc-btn {
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-family: 'DM Sans', sans-serif;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-sound {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-sound:hover { background: #2c1f10; }
+  .btn-sound:active { transform: scale(0.95); }
+  .btn-prev, .btn-next {
+    background: white;
+    color: var(--ink);
+    border: 1.5px solid rgba(26,16,8,0.15);
+  }
+  .btn-prev:hover, .btn-next:hover { border-color: var(--gold); }
+  .btn-reveal {
+    background: var(--gold);
+    color: white;
+  }
+  .btn-reveal:hover { background: #9a6f09; }
+  .btn-shuffle {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid rgba(26,16,8,0.15);
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+
+  /* LIST / GRID MODE */
+  #list-view {
+    padding: 16px 16px 40px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin: 20px 0 10px;
+    padding-left: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-count {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    background: var(--mist);
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: rgba(26,16,8,0.5);
+    font-weight: 400;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+  }
+  .vocab-card {
+    background: white;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1.5px solid rgba(26,16,8,0.07);
+    transition: all 0.18s;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .vocab-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 3px 0 0 3px;
+  }
+  .vocab-card:hover { box-shadow: 0 4px 16px var(--shadow); transform: translateY(-1px); }
+  .vocab-card:active { transform: scale(0.98); }
+
+  .vc-left { flex: 1; min-width: 0; }
+  .vc-hanzi {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .vc-pinyin {
+    font-size: 0.78rem;
+    color: var(--sky);
+    margin-bottom: 4px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+  .vc-es {
+    font-size: 0.84rem;
+    color: var(--pine);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .vc-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .vc-hsk {
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .vc-sound-btn {
+    background: var(--mist);
+    border: none;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.15s;
+    color: var(--ink);
+  }
+  .vc-sound-btn:hover { background: var(--gold); color: white; }
+  .vc-sound-btn:active { transform: scale(0.9); }
+
+  /* Example sentence shown on card click */
+  .vc-example {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(26,16,8,0.07);
+  }
+  .vc-example.show { display: block; }
+  .vc-ex-zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.82rem;
+    color: var(--ink);
+    margin-bottom: 2px;
+    line-height: 1.5;
+  }
+  .vc-ex-py { font-size: 0.72rem; color: rgba(36,113,163,0.7); margin-bottom: 2px; }
+  .vc-ex-es { font-size: 0.72rem; color: rgba(45,90,61,0.8); font-style: italic; }
+
+  /* category colors */
+  .hsk3-card::before { background: var(--hsk3); }
+  .hsk4-card::before { background: var(--hsk4); }
+  .hsk5-card::before { background: var(--hsk5); }
+  .hsk6-card::before { background: var(--hsk6); }
+  .hsk7-card::before { background: var(--hsk7); }
+  .hsk8-card::before { background: var(--hsk8); }
+  .hsk9-card::before { background: var(--hsk9); }
+  .slang-card::before { background: var(--slang); }
+  .meme-card::before { background: var(--meme); }
+  .frase-card::before { background: var(--frase); }
+
+  /* sound feedback */
+  .playing .vc-sound-btn,
+  .playing .btn-sound { animation: pulse 0.5s ease; }
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(26,16,8,0.35);
+  }
+  .empty-state div:first-child { font-size: 3rem; margin-bottom: 10px; }
+
+  /* Progress */
+  .progress-bar {
+    height: 3px;
+    background: rgba(232,197,110,0.3);
+    border-radius: 3px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #e8c56e;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+
+  @media (max-width: 500px) {
+    .fc-chinese { font-size: 2.2rem; }
+    .vocab-grid { grid-template-columns: 1fr; }
+    .filters { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">汉<span>字</span> · Vocab</div>
+    <div class="stats-pill" id="stats-pill">Cargando…</div>
+  </div>
+  <div class="controls">
+    <button class="btn-mode active" onclick="setMode('list')" id="btn-list">☰ Lista</button>
+    <button class="btn-mode" onclick="setMode('flash')" id="btn-flash">🃏 Tarjetas</button>
+  </div>
+  <div class="progress-bar" id="progress-bar" style="display:none">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+</header>
+
+<div class="filters" id="filters">
+  <span class="filter-label">Nivel</span>
+  <button class="chip chip-all active" data-filter="all" onclick="setFilter('all',this)">Todo</button>
+  <button class="chip chip-3" data-filter="HSK3" onclick="setFilter('HSK3',this)">HSK 3</button>
+  <button class="chip chip-4" data-filter="HSK4" onclick="setFilter('HSK4',this)">HSK 4</button>
+  <button class="chip chip-5" data-filter="HSK5" onclick="setFilter('HSK5',this)">HSK 5</button>
+  <button class="chip chip-6" data-filter="HSK6" onclick="setFilter('HSK6',this)">HSK 6</button>
+  <button class="chip chip-7" data-filter="HSK7" onclick="setFilter('HSK7',this)">HSK 7</button>
+  <button class="chip chip-8" data-filter="HSK8" onclick="setFilter('HSK8',this)">HSK 8</button>
+  <button class="chip chip-9" data-filter="HSK9" onclick="setFilter('HSK9',this)">HSK 9+</button>
+  <button class="chip chip-slang" data-filter="SLANG" onclick="setFilter('SLANG',this)">🔥 Slang</button>
+  <button class="chip chip-meme" data-filter="MEME" onclick="setFilter('MEME',this)">😂 Memes</button>
+  <button class="chip chip-frase" data-filter="FRASE" onclick="setFilter('FRASE',this)">💬 Frases</button>
+</div>
+
+<div class="search-bar">
+  <input class="search-input" type="search" placeholder="Buscar por hanzi, pinyin o español…" oninput="onSearch(this.value)" id="search-input">
+</div>
+
+<!-- LIST VIEW -->
+<div id="list-view"></div>
+
+<!-- FLASHCARD VIEW -->
+<div id="flashcard-view">
+  <div class="fc-counter" id="fc-counter"></div>
+  <div class="flashcard" id="flashcard" onclick="revealCard()">
+    <div class="fc-category" id="fc-cat"></div>
+    <div class="fc-hsk-badge" id="fc-badge"></div>
+    <div class="fc-chinese" id="fc-zh"></div>
+    <div class="fc-pinyin" id="fc-py"></div>
+    <div class="fc-divider"></div>
+    <div class="fc-spanish" id="fc-es"></div>
+    <div class="fc-example-zh" id="fc-exzh"></div>
+    <div class="fc-example-py" id="fc-expy"></div>
+    <div class="fc-example-es" id="fc-exes"></div>
+    <div class="fc-hint" id="fc-hint">Toca para revelar</div>
+  </div>
+  <div class="fc-btn-row">
+    <button class="fc-btn btn-prev" onclick="navigate(-1)">← Anterior</button>
+    <button class="fc-btn btn-sound" onclick="speakCurrent()">🔊 Escuchar</button>
+    <button class="fc-btn btn-reveal" onclick="revealCard()" id="btn-reveal-text">Revelar</button>
+    <button class="fc-btn btn-next" onclick="navigate(1)">Siguiente →</button>
+  </div>
+  <div style="text-align:center; margin-top:12px;">
+    <button class="fc-btn btn-shuffle" onclick="shuffleDeck()">🔀 Mezclar</button>
+    <button class="fc-btn btn-shuffle" onclick="speakExample()" style="margin-left:8px;">💬 Frase</button>
+  </div>
+</div>
+
+<script>
+// =========================================================
+// DATA — All vocabulary from the 4 Numbers files
+// Format: [hanzi, pinyin, español, ejemplo_zh, ejemplo_py, ejemplo_es, nivel, categoría]
+// =========================================================
+const VOCAB = [
+  // ─── En_blanco_21 — clasificado por HSK ─────────────────
+  ["第一","dì yī","primero","他第一名毕业。","tā dì yī míng bì yè","Se graduó el primero de su clase.","HSK3","HSK"],
+  ["身高","shēn gāo","altura / estatura","他的身高很高。","tā de shēn gāo hěn gāo","Es muy alto.","HSK3","HSK"],
+  ["体育","tǐ yù","deporte / educación física","我喜欢上体育课。","wǒ xǐ huān shàng tǐ yù kè","Me gusta la clase de educación física.","HSK3","HSK"],
+  ["女生","nǚ shēng","chica / alumna","她是我们班最聪明的女生。","tā shì wǒ men bān zuì cōng míng de nǚ shēng","Es la chica más lista de la clase.","HSK3","HSK"],
+  ["书桌","shū zhuō","escritorio","我在书桌前学习。","wǒ zài shū zhuō qián xué xí","Estudio en el escritorio.","HSK3","HSK"],
+  ["电脑","diàn nǎo","ordenador","我的电脑坏了。","wǒ de diàn nǎo huài le","Se me ha roto el ordenador.","HSK3","HSK"],
+  ["椅子","yǐ zi","silla","椅子放在桌子旁边。","yǐ zi fàng zài zhuō zi páng biān","La silla está junto a la mesa.","HSK3","HSK"],
+  ["男人","nán rén","hombre","那个男人很高。","nà gè nán rén hěn gāo","Ese hombre es muy alto.","HSK3","HSK"],
+  ["镜子","jìng zi","espejo","她看着镜子里的自己。","tā kàn zhe jìng zi lǐ de zì jǐ","Ella se mira en el espejo.","HSK3","HSK"],
+  ["生病","shēng bìng","enfermar","他今天生病了。","tā jīn tiān shēng bìng le","Hoy está enfermo.","HSK3","HSK"],
+  ["周末","zhōu mò","fin de semana","周末我们去爬山。","zhōu mò wǒ men qù pá shān","El fin de semana vamos a hacer senderismo.","HSK3","HSK"],
+  ["疼","téng","doler / dolor","我的头很疼。","wǒ de tóu hěn téng","Me duele mucho la cabeza.","HSK3","HSK"],
+  ["生活","shēng huó","vida / vivir","我很喜欢这里的生活。","wǒ hěn xǐ huān zhè lǐ de shēng huó","Me encanta la vida aquí.","HSK3","HSK"],
+  ["热爱","rè ài","apasionarse / amar profundamente","他热爱篮球。","tā rè ài lán qiú","Es apasionado del baloncesto.","HSK4","HSK"],
+  ["拥有","yōng yǒu","tener / poseer","她拥有很多才能。","tā yōng yǒu hěn duō cái néng","Ella tiene mucho talento.","HSK4","HSK"],
+  ["害羞","hài xiū","tímido/a","她很害羞，不敢说话。","tā hěn hài xiū, bù gǎn shuō huà","Es tan tímida que no se atreve a hablar.","HSK4","HSK"],
+  ["厨房","chú fáng","cocina (habitación)","他在厨房做饭。","tā zài chú fáng zuò fàn","Está cocinando en la cocina.","HSK4","HSK"],
+  ["文科","wén kē","humanidades / letras","她读文科。","tā dú wén kē","Estudia humanidades.","HSK4","HSK"],
+  ["理科","lǐ kē","ciencias","他选择了理科方向。","tā xuǎn zé le lǐ kē fāng xiàng","Eligió la rama de ciencias.","HSK4","HSK"],
+  ["突然","tū rán","de repente","他突然出现在我面前。","tā tū rán chū xiàn zài wǒ miàn qián","De repente apareció frente a mí.","HSK4","HSK"],
+  ["变成","biàn chéng","convertirse en","她变成了一个大人。","tā biàn chéng le yī gè dà rén","Se ha convertido en una adulta.","HSK4","HSK"],
+  ["甚至","shèn zhì","incluso / hasta","他甚至不知道她的名字。","tā shèn zhì bù zhī dào tā de míng zì","Ni siquiera sabe su nombre.","HSK4","HSK"],
+  ["艺术","yì shù","arte","她很有艺术天赋。","tā hěn yǒu yì shù tiān fù","Tiene mucho talento artístico.","HSK4","HSK"],
+  ["享受","xiǎng shòu","disfrutar","他很享受这段时光。","tā hěn xiǎng shòu zhè duàn shí guāng","Disfruta mucho de este momento.","HSK4","HSK"],
+  ["皮肤","pí fū","piel","她的皮肤很好。","tā de pí fū hěn hǎo","Tiene la piel muy bonita.","HSK4","HSK"],
+  ["提醒","tí xǐng","recordar / avisar","他提醒我带伞。","tā tí xǐng wǒ dài sǎn","Me avisó de que cogiera el paraguas.","HSK4","HSK"],
+  ["大腿","dà tuǐ","muslo / pierna","她的大腿很修长。","tā de dà tuǐ hěn xiū cháng","Tiene las piernas muy esbeltas.","HSK4","HSK"],
+  ["课程表","kè chéng biǎo","horario escolar","我看了一下课程表。","wǒ kàn le yī xià kè chéng biǎo","Eché un vistazo al horario.","HSK4","HSK"],
+  ["确定","què dìng","confirmar / asegurar","你确定吗？","nǐ què dìng ma","¿Estás seguro?","HSK4","HSK"],
+  ["状态","zhuàng tài","estado / condición","他今天状态很好。","tā jīn tiān zhuàng tài hěn hǎo","Hoy está en muy buena forma.","HSK4","HSK"],
+  ["担心","dān xīn","preocuparse","妈妈总是担心我。","mā ma zǒng shì dān xīn wǒ","Mi madre siempre se preocupa por mí.","HSK4","HSK"],
+  ["男主角","nán zhǔ jué","protagonista masculino","他是这部剧的男主角。","tā shì zhè bù jù de nán zhǔ jué","Es el protagonista de la serie.","HSK5","HSK"],
+  ["肌肉","jī ròu","músculo","他的肌肉很发达。","tā de jī ròu hěn fā dá","Sus músculos están muy desarrollados.","HSK5","HSK"],
+  ["投篮","tóu lán","lanzar a canasta (baloncesto)","他投篮很准。","tā tóu lán hěn zhǔn","Tiene muy buena puntería al lanzar.","HSK5","HSK"],
+  ["露出","lù chū","mostrar / revelar","他不小心露出了腹肌。","tā bù xiǎo xīn lù chū le fù jī","Sin querer mostró sus abdominales.","HSK5","HSK"],
+  ["惊叫","jīng jiào","gritar de sorpresa","她突然惊叫起来。","tā tū rán jīng jiào qǐ lái","De repente soltó un grito de sorpresa.","HSK5","HSK"],
+  ["情书","qíng shū","carta de amor","他给她写了一封情书。","tā gěi tā xiě le yī fēng qíng shū","Le escribió una carta de amor.","HSK5","HSK"],
+  ["课余","kè yú","tiempo libre (fuera de clase)","课余时间他打篮球。","kè yú shí jiān tā dǎ lán qiú","En su tiempo libre juega al baloncesto.","HSK5","HSK"],
+  ["剧情","jù qíng","trama / argumento","这部剧的剧情太好了。","zhè bù jù de jù qíng tài hǎo le","La trama de esta serie es increíble.","HSK5","HSK"],
+  ["暗恋","àn liàn","amor secreto / enamoramiento platónico","她暗恋他很久了。","tā àn liàn tā hěn jiǔ le","Lleva mucho tiempo enamorada de él en secreto.","HSK5","HSK"],
+  ["称号","chēng hào","título / apodo","她得到了校花的称号。","tā dé dào le xiào huā de chēng hào","Le dieron el título de la más guapa del campus.","HSK5","HSK"],
+  ["怀疑","huái yí","sospechar / dudar","我有点怀疑他的话。","wǒ yǒu diǎn huái yí tā de huà","Dudo un poco de lo que dice.","HSK5","HSK"],
+  ["传说","chuán shuō","leyenda","他是学校里的传说。","tā shì xué xiào lǐ de chuán shuō","Es una leyenda en el colegio.","HSK5","HSK"],
+  ["状况","zhuàng kuàng","situación / condición","他现在的状况很好。","tā xiàn zài de zhuàng kuàng hěn hǎo","Su situación actual es buena.","HSK5","HSK"],
+  ["事实上","shì shí shàng","en realidad / de hecho","事实上他并不喜欢她。","shì shí shàng tā bìng bù xǐ huān tā","En realidad no le gusta ella.","HSK5","HSK"],
+  ["文明","wén míng","civilización / educación / civilizado","请文明用语。","qǐng wén míng yòng yǔ","Por favor usa un lenguaje educado.","HSK5","HSK"],
+  ["不经意","bù jīng yì","sin darse cuenta / inadvertidamente","他不经意地看了她一眼。","tā bù jīng yì de kàn le tā yī yǎn","Sin darse cuenta le echó una mirada.","HSK6","HSK"],
+  ["腹肌","fù jī","abdominales","他有六块腹肌。","tā yǒu liù kuài fù jī","Tiene six-pack.","HSK6","HSK"],
+  ["清秀","qīng xiù","rasgos delicados / apariencia refinada","她长得很清秀。","tā zhǎng de hěn qīng xiù","Tiene rasgos delicados y refinados.","HSK6","HSK"],
+  ["追捧","zhuī pěng","idolatrar / rendir culto a","她受到全校追捧。","tā shòu dào quán xiào zhuī pěng","Toda la escuela la idolatra.","HSK6","HSK"],
+  ["来源于","lái yuán yú","provenir de / tener origen en","这个词来源于古文。","zhè gè cí lái yuán yú gǔ wén","Esta palabra proviene del chino clásico.","HSK6","HSK"],
+  ["神仙","shén xiān","inmortal / ser divino / persona increíble","这对CP真的是神仙颜值。","zhè duì CP zhēn de shì shén xiān yán zhí","Esta pareja tiene un atractivo de otro mundo.","HSK6","HSK"],
+  ["灵魂","líng hún","alma","她的灵魂很美。","tā de líng hún hěn měi","Su alma es muy hermosa.","HSK6","HSK"],
+  ["巴掌","bā zhǎng","bofetada / palma de la mano","她给了他一个巴掌。","tā gěi le tā yī gè bā zhǎng","Le dio una bofetada.","HSK6","HSK"],
+  ["隔三差五","gé sān chà wǔ","de vez en cuando / cada dos por tres","他隔三差五来找我。","tā gé sān chà wǔ lái zhǎo wǒ","Viene a verme cada dos por tres.","HSK7","HSK"],
+  ["居家","jū jiā","hogareño/a / casero/a","他是个居家男人。","tā shì gè jū jiā nán rén","Es un hombre hogareño.","HSK7","HSK"],
+  ["交集","jiāo jí","intersección / relación en común","我们没有什么交集。","wǒ men méi yǒu shén me jiāo jí","No tenemos nada en común.","HSK7","HSK"],
+  ["白皙","bái xī","piel clara / tez blanca","她的皮肤白皙如玉。","tā de pí fū bái xī rú yù","Su piel es clara como el jade.","HSK7","HSK"],
+  ["红润","hóng rùn","sonrosado/a","她的嘴唇很红润。","tā de zuǐ chún hěn hóng rùn","Sus labios son muy sonrosados.","HSK7","HSK"],
+  ["情敌","qíng dí","rival amoroso/a","他是我的情敌。","tā shì wǒ de qíng dí","Es mi rival amoroso.","HSK7","HSK"],
+  ["嫌弃","xián qì","despreciar / rechazar","不要嫌弃我。","bù yào xián qì wǒ","No me rechaces.","HSK7","HSK"],
+  ["纠结","jiū jié","dudar / estar indeciso","她很纠结要不要告白。","tā hěn jiū jié yào bù yào gào bái","Está muy indecisa sobre si confesarle su amor.","HSK7","HSK"],
+  ["博学","bó xué","erudito/a / muy culto","他博学多才。","tā bó xué duō cái","Es muy culto y talentoso.","HSK8","HSK"],
+  ["阳刚之气","yáng gāng zhī qì","energía / espíritu masculino","他身上有一种阳刚之气。","tā shēn shàng yǒu yī zhǒng yáng gāng zhī qì","Irradia una energía muy masculina.","HSK8","HSK"],
+  ["噩耗","è hào","mala noticia / noticia fatal","这是个噩耗。","zhè shì gè è hào","Es una mala noticia.","HSK8","HSK"],
+  ["校花","xiào huā","la chica más guapa del campus","她是我们学校的校花。","tā shì wǒ men xué xiào de xiào huā","Ella es la más guapa del cole.","HSK9","HSK"],
+  ["勾人","gōu rén","seductor/a / que engancha","他的眼睛很勾人。","tā de yǎn jīng hěn gōu rén","Sus ojos son muy seductores.","HSK9","HSK"],
+  ["学霸","xué bà","empollón top / crack del estudio","他真的是个学霸。","tā zhēn de shì gè xué bà","Es un auténtico crack del estudio.","HSK9","HSK"],
+  ["壳子","ké zi","cuerpo (metáfora) / carcasa","我换了个壳子。","wǒ huàn le gè ké zi","He cambiado de cuerpo.","HSK9","HSK"],
+  ["魔法阵","mó fǎ zhèn","círculo mágico / pentagrama","地上有个魔法阵。","dì shàng yǒu gè mó fǎ zhèn","Hay un círculo mágico en el suelo.","HSK9","HSK"],
+  ["契约","qì yuē","contrato / pacto (fantasía)","我们签订了契约。","wǒ men qiān dìng le qì yuē","Firmamos un pacto.","HSK9","HSK"],
+  ["英年早逝","yīng nián zǎo shì","morir joven / morir en la flor de la vida","他英年早逝，令人惋惜。","tā yīng nián zǎo shì, lìng rén wǎn xī","Murió joven, es muy triste.","HSK9","HSK"],
+
+  // ─── SLANG CHINO MODERNO ────────────────────────────────
+  ["666","liù liù liù","genial / increíble / top","你打游戏真的666！","nǐ dǎ yóu xì zhēn de 666","Juegas súper bien, ¡eres increíble!","SLANG","SLANG"],
+  ["牛逼","niú bī","brutal / la hostia / impresionante","这个视频真的牛逼！","zhè gè shì pín zhēn de niú bī","Este vídeo es la hostia.","SLANG","SLANG"],
+  ["卧槽","wò cáo","joder / WTF / ostras","卧槽，这也太厉害了吧！","wò cáo, zhè yě tài lì hai le ba","¡Joder, esto es demasiado impresionante!","SLANG","SLANG"],
+  ["绝了","jué le","increíble / sin palabras","这首歌绝了！","zhè shǒu gē jué le","Esta canción es increíble, sin palabras.","SLANG","SLANG"],
+  ["离谱","lí pǔ","ridículo / absurdo / pasarse de la raya","这个价格也太离谱了。","zhè gè jià gé yě tài lí pǔ le","Este precio es completamente absurdo.","SLANG","SLANG"],
+  ["社死","shè sǐ","muerte social / vergüenza máxima","我在大家面前摔倒了，直接社死。","wǒ zài dà jiā miàn qián shuāi dǎo le, zhí jiē shè sǐ","Me caí delante de todo el mundo, muerte social total.","SLANG","SLANG"],
+  ["摆烂","bǎi làn","pasar de todo / rendirse / tirar la toalla","考试没复习，直接摆烂了。","kǎo shì méi fù xí, zhí jiē bǎi làn le","No estudié para el examen, directamente pasé de todo.","SLANG","SLANG"],
+  ["内卷","nèi juǎn","competencia absurda e inútil / rat race","大家都在内卷，累死了。","dà jiā dōu zài nèi juǎn, lèi sǐ le","Todo el mundo está en la carrera absurda, estamos agotados.","SLANG","SLANG"],
+  ["躺平","tǎng píng","pasar de la vida / no esforzarse / tirarse a la bartola","他决定躺平，不争了。","tā jué dìng tǎng píng, bù zhēng le","Decidió pasar de todo y ya no competir.","SLANG","SLANG"],
+  ["emo","emo / yì mó","deprimido / sentimental / bajón","今天有点emo，不想说话。","jīn tiān yǒu diǎn emo, bù xiǎng shuō huà","Hoy estoy un poco bajoneado, no quiero hablar.","SLANG","SLANG"],
+  ["上头","shàng tóu","obsesionarse / engancharse / flipar","这首歌太上头了！","zhè shǒu gē tài shàng tóu le","Esta canción es súper adictiva, me ha enganchado.","SLANG","SLANG"],
+  ["下头","xià tóu","quitar las ganas / decepcionar / ser un chafazo","他说了那句话，直接下头了。","tā shuō le nà jù huà, zhí jiē xià tóu le","Después de lo que dijo, me quitó todas las ganas.","SLANG","SLANG"],
+  ["磕到了","kē dào le","shippear / emocionarse con una pareja","这对CP太磕到我了！","zhè duì CP tài kē dào wǒ le","¡Esta pareja me ha hecho shippear a tope!","SLANG","SLANG"],
+  ["嗑CP","kē CP","shippear una pareja / ser fan de una pareja","我最近在嗑一对CP。","wǒ zuì jìn zài kē yī duì CP","Últimamente estoy shippeando una pareja.","SLANG","SLANG"],
+  ["磕死我了","kē sǐ wǒ le","me muero de emoción (por una pareja)","这对CP磕死我了！","zhè duì CP kē sǐ wǒ le","¡Me muero de emoción con esta pareja!","SLANG","SLANG"],
+  ["逆天","nì tiān","bestial / fuera de lo normal / de otro planeta","她的颜值真的逆天。","tā de yán zhí zhēn de nì tiān","Su belleza es realmente de otro planeta.","SLANG","SLANG"],
+  ["有毒","yǒu dú","adictivo / raro pero bueno / que engancha","这个游戏太有毒了。","zhè gè yóu xì tài yǒu dú le","Este juego es demasiado adictivo.","SLANG","SLANG"],
+  ["上瘾","shàng yǐn","engancharse / ser adicto a","我对这部剧上瘾了。","wǒ duì zhè bù jù shàng yǐn le","Me he enganchado a esta serie.","SLANG","SLANG"],
+  ["破防","pò fáng","romper las defensas emocionales / conmoverse","这首歌让我破防了。","zhè shǒu gē ràng wǒ pò fáng le","Esta canción me ha roto emocionalmente.","SLANG","SLANG"],
+  ["拉垮","lā kuǎ","fallar / decepcionar / estar por los suelos","今天表现太拉垮了。","jīn tiān biǎo xiàn tài lā kuǎ le","Hoy ha sido un desastre de actuación.","SLANG","SLANG"],
+  ["翻车","fān chē","cagarla / salir mal / irse al garete","他翻车了，直播翻车。","tā fān chē le, zhí bō fān chē","La cagó en el directo, le salió fatal.","SLANG","SLANG"],
+  ["打脸","dǎ liǎn","quedar en ridículo / que te desmientan","他之前说不会，结果打脸了。","tā zhī qián shuō bù huì, jié guǒ dǎ liǎn le","Antes dijo que no podría y luego quedó en ridículo.","SLANG","SLANG"],
+  ["嘴硬","zuǐ yìng","negar lo obvio / no reconocer que uno está equivocado","明明喜欢，还要嘴硬。","míng míng xǐ huān, hái yào zuǐ yìng","Claramente le gusta pero sigue negándolo.","SLANG","SLANG"],
+  ["凡尔赛","fán ěr sài","presumir de forma indirecta / Versallismo","他又在凡尔赛了，说钱太多不知道怎么花。","tā yòu zài fán ěr sài le","Otra vez presumiendo de forma indirecta de que tiene demasiado dinero.","SLANG","SLANG"],
+  ["绿茶","lǜ chá","chica falsa inocente / manipuladora / mosquita muerta","她是个绿茶婊。","tā shì gè lǜ chá biǎo","Es una mosquita muerta manipuladora.","SLANG","SLANG"],
+  ["渣男","zhā nán","cabrón / fuckboy / tío de mierda","他是个渣男，快分手吧！","tā shì gè zhā nán, kuài fēn shǒu ba","Es un fuckboy, ¡córtale ya!","SLANG","SLANG"],
+  ["海王","hǎi wáng","ligón con muchas relaciones / don Juan","他是海王，同时和五个人聊天。","tā shì hǎi wáng, tóng shí hé wǔ gè rén liáo tiān","Es un don Juan, habla con cinco a la vez.","SLANG","SLANG"],
+  ["舔狗","tiǎn gǒu","simp / arrastrado por amor / perrito faldero","他是个舔狗，什么都答应她。","tā shì gè tiǎn gǒu, shén me dōu dā yìng tā","Es un simp, le dice que sí a todo.","SLANG","SLANG"],
+  ["工具人","gōng jù rén","persona usada como herramienta / tool","他只是她的工具人而已。","tā zhǐ shì tā de gōng jù rén ér yǐ","Solo es su herramienta, nada más.","SLANG","SLANG"],
+  ["脑补","nǎo bǔ","imaginarse cosas / fanfictionar en la mente","我脑补了太多了。","wǒ nǎo bǔ le tài duō le","Me he imaginado demasiadas cosas.","SLANG","SLANG"],
+  ["颜值","yán zhí","nivel de atractivo físico / nota de belleza","他颜值很高。","tā yán zhí hěn gāo","Es muy atractivo físicamente.","SLANG","SLANG"],
+  ["好家伙","hǎo jiā huo","madre mía / vaya vaya / wow","好家伙，这也太厉害了！","hǎo jiā huo, zhè yě tài lì hai le","¡Madre mía, esto es demasiado bueno!","SLANG","SLANG"],
+  ["绝绝子","jué jué zǐ","súper increíble / de muerte (intensificador)","这家餐厅绝绝子！","zhè jiā cān tīng jué jué zǐ","¡Este restaurante es de muerte!","SLANG","SLANG"],
+  ["冲","chōng","a por ello / hazlo / dale que dale","冲！今天一定要赢！","chōng! jīn tiān yī dìng yào yíng","¡A por ello! ¡Hoy hay que ganar!","SLANG","SLANG"],
+  ["安排","ān pái","hecho / organizado / listo","都安排好了，放心吧。","dōu ān pái hǎo le, fàng xīn ba","Todo está organizado, tranquila.","SLANG","SLANG"],
+  ["稳了","wěn le","seguro / garantizado / ya está","比赛稳了，不用担心。","bǐ sài wěn le, bù yòng dān xīn","La partida está ganada, no te preocupes.","SLANG","SLANG"],
+  ["凉了","liáng le","se acabó / fracaso / está muerto","这个项目凉了。","zhè gè xiàng mù liáng le","Este proyecto se ha ido al garete.","SLANG","SLANG"],
+  ["炸了","zhà le","explotar emocionalmente / flipar en colores","我看到这条消息直接炸了。","wǒ kàn dào zhè tiáo xiāo xi zhí jiē zhà le","Cuando vi este mensaje, directamente me explotó la cabeza.","SLANG","SLANG"],
+  ["开挂","kāi guà","tener una ventaja absurda / ir hackeado","他最近开挂了，考试都满分。","tā zuì jìn kāi guà le, kǎo shì dōu mǎn fēn","Últimamente va hackeado, saca todo sobresalientes.","SLANG","SLANG"],
+  ["封神","fēng shén","nivel dios / entrar en la leyenda","他这场表演封神了。","tā zhè chǎng biǎo yǎn fēng shén le","Esta actuación suya ya es de nivel dios.","SLANG","SLANG"],
+  ["杀疯了","shā fēng le","arrasar totalmente / ir a tope / petarlo","她今天造型杀疯了！","tā jīn tiān zào xíng shā fēng le","¡Hoy con ese look lo está petando!","SLANG","SLANG"],
+  ["我裂开了","wǒ liè kāi le","estoy roto / flipando / me he partido","看到那条评论我裂开了。","kàn dào nà tiáo píng lùn wǒ liè kāi le","Al ver ese comentario me he partido de risa.","SLANG","SLANG"],
+  ["无语","wú yǔ","sin palabras (negativo) / alucinando","他居然这样说，我真的无语了。","tā jū rán zhè yàng shuō, wǒ zhēn de wú yǔ le","No me puedo creer que haya dicho eso, sin palabras.","SLANG","SLANG"],
+  ["离大谱","lí dà pǔ","muy absurdo / se pasa de la raya / increíble de lo malo","这操作离大谱了。","zhè cāo zuò lí dà pǔ le","Esta jugada es un completo despropósito.","SLANG","SLANG"],
+  ["救命","jiù mìng","socorro (dramático / meme) / me muero","救命，他也太帅了！","jiù mìng, tā yě tài shuài le","¡Socorro, es demasiado guapo!","SLANG","SLANG"],
+  ["太顶了","tài dǐng le","brutalísimo / lo más / en la cima","这首歌太顶了！","zhè shǒu gē tài dǐng le","¡Esta canción es lo más!","SLANG","SLANG"],
+  ["磕颜","kē yán","obsesionarse con la belleza de alguien","我最近在磕他的颜。","wǒ zuì jìn zài kē tā de yán","Últimamente estoy obsesionada con su belleza.","SLANG","SLANG"],
+  ["嗑药","kē yào","flipar / actuar raro / ir drogado (figurado)","他最近怎么了，像嗑药一样。","tā zuì jìn zěn me le, xiàng kē yào yī yàng","¿Qué le pasa últimamente? Va como flipado.","SLANG","SLANG"],
+
+  // ─── FRASES CHINO SLANG ─────────────────────────────────
+  ["科草","kē cǎo","chico más guapo de una facultad","他是理科系科草。","tā shì lǐ kē xì kē cǎo","Es el chico más guapo de ciencias.","FRASE","FRASE"],
+  ["耍流氓","shuǎ liú máng","ligar descaradamente / ser un fresco","你别耍流氓！","nǐ bié shuǎ liú máng","¡No seas un fresco!","FRASE","FRASE"],
+  ["老王","lǎo wáng","vecino amante (meme cultural)","小心隔壁老王。","xiǎo xīn gé bì lǎo wáng","Cuidado con el vecino de al lado 😏","FRASE","FRASE"],
+  ["隔壁老王","gé bì lǎo wáng","el vecino infiel (meme)","又是隔壁老王。","yòu shì gé bì lǎo wáng","Otra vez el vecino infiel…","FRASE","FRASE"],
+  ["上得厅堂下得厨房","shàng dé tīng táng xià dé chú fáng","perfecto en público y en casa / el novio ideal","他上得厅堂下得厨房，真的太完美了。","tā shàng dé tīng táng xià dé chú fáng","Es perfecto en todos los aspectos, demasiado.","FRASE","FRASE"],
+  ["惨绝人寰","cǎn jué rén huán","exageradamente extremo (en sentido humorístico)","帅得惨绝人寰。","shuài de cǎn jué rén huán","Tan guapo que es hasta absurdo.","FRASE","FRASE"],
+  ["在线等，不是很急","zài xiàn děng bú shì hěn jí","espero online pero no urgente (meme irónico)","在线等，不是很急（其实很急）。","zài xiàn děng bú shì hěn jí","Espero respuesta pero sin urgencia (en realidad sí).","FRASE","FRASE"],
+  ["签订契约","qiān dìng qì yuē","firmar contrato mágico / hacer un pacto","我们签订契约吧。","wǒ men qiān dìng qì yuē ba","Hagamos un pacto.","FRASE","FRASE"],
+  ["说鸡不说吧","shuō jī bù shuō ba","evitar palabrotas (meme de censura)","说鸡不说吧，你懂的。","shuō jī bù shuō ba","Ya sabes lo que quiero decir sin decirlo.","FRASE","FRASE"],
+  ["文明你我他","wén míng nǐ wǒ tā","seamos civilizados (irónico)","文明你我他，好好说话。","wén míng nǐ wǒ tā","Todos a comportarse, por favor 😏","FRASE","FRASE"],
+  ["转悠三圈","zhuàn you sān quān","dar vueltas sin rumbo","我在家转悠三圈了。","wǒ zài jiā zhuàn you sān quān le","Llevo un rato dando vueltas en casa sin hacer nada.","FRASE","FRASE"],
+  ["情敌","qíng dí","rival amoroso/a","他是我的情敌。","tā shì wǒ de qíng dí","Es mi rival amoroso.","FRASE","FRASE"],
+
+  // ─── MEMES CHINOS (categorías) ──────────────────────────
+  ["隔三差五","gé sān chà wǔ","de vez en cuando / cada dos por tres","他隔三差五来找我。","tā gé sān chà wǔ lái zhǎo wǒ","Viene a verme cada dos por tres.","MEME","MEME"],
+  ["英年早逝","yīng nián zǎo shì","morir joven (humor dramático)","他英年早逝，令人惋惜。","tā yīng nián zǎo shì","Murió joven, qué pena (drama meme).","MEME","MEME"],
+];
+
+// Dedup by hanzi+level
+const seen = new Set();
+const DATA = VOCAB.filter(v => {
+  const key = v[0] + v[6];
+  if (seen.has(key)) return false;
+  seen.add(key); return true;
+});
+
+// ─── STATE ───────────────────────────────────────────────
+let currentFilter = 'all';
+let currentMode = 'list';
+let searchQuery = '';
+let fcIndex = 0;
+let fcDeck = [];
+let ttsReady = false;
+let tingTingVoice = null;
+
+// ─── TTS (iOS/Mac compatible — Ting-Ting) ────────────────
+function initTTS() {
+  if (!window.speechSynthesis) return;
+  const load = () => {
+    const voices = speechSynthesis.getVoices();
+    tingTingVoice = voices.find(v => v.name === 'Ting-Ting')
+      || voices.find(v => v.name.includes('Ting'))
+      || voices.find(v => v.lang === 'zh-TW')
+      || voices.find(v => v.lang === 'zh-CN' && v.localService)
+      || voices.find(v => v.lang.startsWith('zh'));
+    ttsReady = true;
+  };
+  if (speechSynthesis.getVoices().length > 0) load();
+  speechSynthesis.onvoiceschanged = load;
+}
+
+function speak(text, onEnd) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  setTimeout(() => {
+    const u = new SpeechSynthesisUtterance(text);
+    if (tingTingVoice) u.voice = tingTingVoice;
+    u.lang = 'zh-TW';
+    u.rate = 0.85;
+    u.pitch = 1.05;
+    if (onEnd) u.onend = onEnd;
+    speechSynthesis.speak(u);
+  }, 80);
+}
+
+// ─── FILTERS ─────────────────────────────────────────────
+function getFiltered() {
+  let d = DATA;
+  if (currentFilter !== 'all') {
+    d = d.filter(v => v[6] === currentFilter);
+  }
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    d = d.filter(v =>
+      v[0].includes(q) ||
+      v[1].toLowerCase().includes(q) ||
+      v[2].toLowerCase().includes(q)
+    );
+  }
+  return d;
+}
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  if (currentMode === 'list') renderList();
+  else initFlash();
+}
+
+function onSearch(q) {
+  searchQuery = q;
+  if (currentMode === 'list') renderList();
+  else initFlash();
+}
+
+// ─── HSK badge color ─────────────────────────────────────
+const HSK_COLORS = {
+  HSK3: '#27ae60', HSK4: '#2980b9', HSK5: '#8e44ad',
+  HSK6: '#c0392b', HSK7: '#d35400', HSK8: '#7f8c8d',
+  HSK9: '#1a1008', SLANG: '#c0392b', MEME: '#8e44ad', FRASE: '#2471a3'
+};
+function badgeLabel(level) {
+  if (level.startsWith('HSK')) return level.replace('HSK','HSK ');
+  return level;
+}
+function cardClass(level) {
+  return level.toLowerCase().replace('hsk','hsk') + '-card';
+}
+
+// ─── LIST MODE ───────────────────────────────────────────
+const HSK_ORDER = ['HSK3','HSK4','HSK5','HSK6','HSK7','HSK8','HSK9','SLANG','MEME','FRASE'];
+
+function renderList() {
+  const container = document.getElementById('list-view');
+  const data = getFiltered();
+  document.getElementById('stats-pill').textContent = `${data.length} palabras`;
+
+  if (!data.length) {
+    container.innerHTML = `<div class="empty-state"><div>🔍</div><div>Sin resultados</div></div>`;
+    return;
+  }
+
+  renderedMap = [];
+  let html = '';
+  if (currentFilter === 'all' && !searchQuery) {
+    for (const lvl of HSK_ORDER) {
+      const group = data.filter(v => v[6] === lvl);
+      if (!group.length) continue;
+      html += `<div class="section-title">${sectionIcon(lvl)} ${sectionName(lvl)} <span class="section-count">${group.length}</span></div>`;
+      html += `<div class="vocab-grid">`;
+      group.forEach(v => { html += cardHTML(v, DATA.indexOf(v)); });
+      html += `</div>`;
+    }
+  } else {
+    html += `<div class="vocab-grid">`;
+    data.forEach(v => { html += cardHTML(v, DATA.indexOf(v)); });
+    html += `</div>`;
+  }
+
+  container.innerHTML = html;
+}
+
+function sectionIcon(l) {
+  if (l === 'SLANG') return '🔥';
+  if (l === 'MEME') return '😂';
+  if (l === 'FRASE') return '💬';
+  return '📖';
+}
+function sectionName(l) {
+  if (l === 'SLANG') return 'Slang Moderno';
+  if (l === 'MEME') return 'Memes Culturales';
+  if (l === 'FRASE') return 'Frases & Expresiones';
+  return l;
+}
+
+// Map from rendered index to DATA index for safe audio access
+let renderedMap = [];
+
+function cardHTML(v, dataIdx) {
+  const [zh, py, es, exzh, expy, exes, lvl, cat] = v;
+  const color = HSK_COLORS[lvl] || '#7f8c8d';
+  const cls = cardClass(lvl);
+  const hasEx = exzh && exzh.length > 1;
+  const ri = renderedMap.length;
+  renderedMap.push(dataIdx);
+  return `
+  <div class="vocab-card ${cls}" data-ri="${ri}" onclick="toggleCard(this)">
+    <div class="vc-left">
+      <div class="vc-hanzi">${zh}</div>
+      <div class="vc-pinyin">${py}</div>
+      <div class="vc-es">${es}</div>
+      ${hasEx ? `
+      <div class="vc-example">
+        <div class="vc-ex-zh">${exzh}</div>
+        <div class="vc-ex-py">${expy}</div>
+        <div class="vc-ex-es">${exes}</div>
+      </div>` : ''}
+    </div>
+    <div class="vc-right">
+      <span class="vc-hsk" style="background:${color}">${badgeLabel(lvl)}</span>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <button class="vc-sound-btn" title="Pronunciar palabra" onclick="event.stopPropagation(); speakByRi(${ri}, false)">🔊</button>
+        ${hasEx ? `<button class="vc-sound-btn" title="Pronunciar frase" onclick="event.stopPropagation(); speakByRi(${ri}, true)" style="font-size:0.75rem;">💬</button>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleCard(el) {
+  const ex = el.querySelector('.vc-example');
+  if (ex) ex.classList.toggle('show');
+}
+
+function speakByRi(ri, useExample) {
+  const dataIdx = renderedMap[ri];
+  const v = DATA[dataIdx];
+  if (!v) return;
+  const text = useExample ? (v[3] || v[0]) : v[0];
+  const btn = document.querySelector(`[data-ri="${ri}"]`);
+  if (btn) { btn.classList.add('playing'); setTimeout(() => btn.classList.remove('playing'), 1200); }
+  speak(text);
+}
+
+// ─── FLASHCARD MODE ──────────────────────────────────────
+function initFlash() {
+  fcDeck = getFiltered();
+  fcIndex = 0;
+  document.getElementById('progress-bar').style.display = 'block';
+  renderCard();
+}
+
+function renderCard() {
+  if (!fcDeck.length) {
+    document.getElementById('flashcard').innerHTML = `<div class="empty-state"><div>🔍</div><div>Sin tarjetas</div></div>`;
+    return;
+  }
+  const v = fcDeck[fcIndex];
+  const [zh, py, es, exzh, expy, exes, lvl] = v;
+  const color = HSK_COLORS[lvl] || '#7f8c8d';
+  const fc = document.getElementById('flashcard');
+  fc.classList.remove('fc-revealed');
+
+  document.getElementById('fc-zh').textContent = zh;
+  document.getElementById('fc-py').textContent = py;
+  document.getElementById('fc-es').textContent = es;
+  document.getElementById('fc-exzh').textContent = exzh || '';
+  document.getElementById('fc-expy').textContent = expy || '';
+  document.getElementById('fc-exes').textContent = exes || '';
+  document.getElementById('fc-badge').textContent = badgeLabel(lvl);
+  document.getElementById('fc-badge').style.background = color;
+  document.getElementById('fc-cat').textContent = sectionName(lvl);
+  document.getElementById('fc-hint').style.display = 'block';
+  document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+  document.getElementById('btn-reveal-text').textContent = 'Revelar';
+
+  // progress
+  const pct = ((fcIndex + 1) / fcDeck.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  document.getElementById('stats-pill').textContent = `${fcDeck.length} tarjetas`;
+}
+
+function revealCard() {
+  document.getElementById('flashcard').classList.add('fc-revealed');
+  document.getElementById('btn-reveal-text').textContent = '✓ Revelado';
+}
+
+function navigate(dir) {
+  fcIndex = (fcIndex + dir + fcDeck.length) % fcDeck.length;
+  renderCard();
+}
+
+function speakCurrent() {
+  if (!fcDeck.length) return;
+  const zh = fcDeck[fcIndex][0];
+  const fc = document.getElementById('flashcard');
+  fc.classList.add('playing');
+  speak(zh, () => fc.classList.remove('playing'));
+}
+
+function speakExample() {
+  if (!fcDeck.length) return;
+  const exzh = fcDeck[fcIndex][3];
+  if (exzh) speak(exzh);
+}
+
+function shuffleDeck() {
+  for (let i = fcDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+  }
+  fcIndex = 0;
+  renderCard();
+}
+
+// ─── MODE SWITCH ─────────────────────────────────────────
+function setMode(m) {
+  currentMode = m;
+  document.getElementById('btn-list').classList.toggle('active', m === 'list');
+  document.getElementById('btn-flash').classList.toggle('active', m === 'flash');
+  document.getElementById('list-view').style.display = m === 'list' ? 'block' : 'none';
+  document.getElementById('flashcard-view').style.display = m === 'flash' ? 'block' : 'none';
+  document.getElementById('progress-bar').style.display = m === 'flash' ? 'block' : 'none';
+  document.getElementById('search-input').style.display = 'block';
+
+  if (m === 'list') renderList();
+  else initFlash();
+}
+
+// ─── INIT ─────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initTTS();
+  renderList();
+});
+
+// keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (currentMode !== 'flash') return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); navigate(1); }
+  if (e.key === 'ArrowLeft') navigate(-1);
+  if (e.key === 'Enter') revealCard();
+  if (e.key === 's') speakCurrent();
+});
+</script>
+</body>
+</html>
